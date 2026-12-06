@@ -586,24 +586,22 @@ def main():
 
 
         # ----------------------------------------------------
-        # 周增率
+        # 周增率（百分比，保留两位小数）
         # ----------------------------------------------------
 
         denominator = (
             previous_values
-            .replace(
-                0,
-                pd.NA
-            )
+            .replace(0, pd.NA)
         )
-
 
         compare_df[rate_col] = (
             compare_df[increase_col]
-            /
-            denominator
-        )
+            / denominator
+            * 100
+        ).round(2)
 
+
+        
 
     # ========================================================
     # 23. 删除辅助字段
